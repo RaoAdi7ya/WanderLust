@@ -28,7 +28,7 @@ module.exports.isOwner = async (req, res, next) => {
     req.flash("error", "Listing not found!");
     return res.redirect("/listings");
   }
-  if (!listing.owner.equals(res.locals.currentUser._id)) {
+  if (!listing.owner?.equals(res.locals.currentUser._id)) {
     req.flash("error", "You don't have permission to edit this listing!");
     return res.redirect(`/listings/${id}`);
   }
@@ -87,7 +87,7 @@ module.exports.isOwner = async (req, res, next) => {
     }
     if (
       !booking.guest.equals(res.locals.currentUser._id) &&
-      !booking.listing.owner.equals(res.locals.currentUser._id)
+      !booking.listing?.owner?.equals(res.locals.currentUser._id)
     ) {
       req.flash("error", "You don't have permission to do that!");
       return res.redirect("/bookings");

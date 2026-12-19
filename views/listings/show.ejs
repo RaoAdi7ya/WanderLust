@@ -54,8 +54,11 @@
           </div>
         <% } %>
 
+        <% if (!demo && !listing.owner) { %>
+          <p class="small text-muted">Sample stay &middot; Reservations are for practice only. No payment or real lodging is involved.</p>
+        <% } %>
         <!-- Booking/Reservation Form Card -->
-        <% if(listing.owner && (!currentUser || currentUser._id.toString() !== listing.owner._id.toString())) { %>
+        <% if(!demo && (!listing.owner || !currentUser || currentUser._id.toString() !== listing.owner._id.toString())) { %>
           <div class="card shadow-sm border rounded-4 p-3 mb-3">
             <h5 class="fw-bold mb-3"><i class="fa-solid fa-calendar-days me-2" style="color: #fe424d;"></i>Reserve Property</h5>
             <% if (!currentUser) { %>
@@ -137,7 +140,7 @@
     <div class="col-12 col-md-8">
 
       <!-- Leave a Review -->
-      <% if(listing.owner && currentUser && currentUser._id.toString() !== listing.owner._id.toString()) { %>
+      <% if(!demo && currentUser && (!listing.owner || !currentUser._id.equals(listing.owner._id))) { %>
         <h4 class="fw-bold mb-3">Leave a Review</h4>
 
         <form

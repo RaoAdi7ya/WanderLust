@@ -1,7 +1,7 @@
 const Groq = require("groq-sdk");
 const Listing = require("../models/listing");
 
-const apiKey = process.env.GROQ_API_KEY || process.env.GEMINI_API_KEY;
+const apiKey = process.env.GROQ_API_KEY;
 let groq;
 if (apiKey) {
   groq = new Groq({ apiKey });
@@ -13,21 +13,26 @@ module.exports.chat = async (req, res) => {
 
     if (!apiKey || !groq) {
       return res.status(500).json({
-        error: "Groq API key is missing. Please add GROQ_API_KEY to your .env file.",
+        error: "Travel suggestions are temporarily unavailable.",
       });
     }
 
-    if (!message) {
+    if (typeof message !== "string" || !message.trim() || message.length > 1000) {
       return res.status(400).json({ error: "Message is required" });
     }
 
+    const now = Date.now();
+    if (req.session.lastQuestion && now - req.session.lastQuestion < 4000) {
+      return res.status(429).json({error: "Please wait a moment before asking again."});
+    }
+    req.session.lastQuestion = now;
     // Fetch all listings to supply context to the AI model
-    const listings = await Listing.find({}, "title description price location country category");
+    const listings = await Listing.find({}, "title price location country category").limit(60).lean();
 
     // Format the listings details into a compact text block for the system instructions
     const listingsContext = listings
       .map((l, index) => {
-        return `${index + 1}. [${l.title}] located in ${l.location}, ${l.country} (${l.category}). Price: ₹${l.price.toLocaleString("en-IN")}/night. Description: ${l.description}`;
+        return `${index + 1}. [${l.title}] located in ${l.location}, ${l.country} (${l.category}). Price: ₹${l.price.toLocaleString("en-IN")}/night.`;
       })
       .join("\n\n");
 
@@ -45,11 +50,11 @@ Use clear, easy-to-read markdown styling. Keep your answers concise but warm.`;
     const messages = [{ role: "system", content: systemInstruction }];
 
     if (chatHistory && Array.isArray(chatHistory)) {
-      chatHistory.forEach((msg) => {
-        if (msg && msg.text) {
+      chatHistory.slice(-4).forEach((msg) => {
+        if (typeof msg?.text === "string") {
           messages.push({
             role: msg.role === "user" ? "user" : "assistant",
-            content: msg.text,
+            content: msg.text.slice(0, 700),
           });
         }
       });
@@ -64,6 +69,7 @@ Use clear, easy-to-read markdown styling. Keep your answers concise but warm.`;
       model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
       messages,
       temperature: 0.7,
+      max_completion_tokens: 900,
     });
 
     const reply = completion.choices[0]?.message?.content || "Sorry, I couldn't generate a response.";
@@ -71,7 +77,7 @@ Use clear, easy-to-read markdown styling. Keep your answers concise but warm.`;
   } catch (err) {
     console.error("AI chat unavailable");
     res.status(500).json({
-      error: "Failed to generate AI response. Make sure your GROQ_API_KEY is valid.",
+      error: "Please try again in a moment.",
     });
   }
 };

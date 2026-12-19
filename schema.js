@@ -24,6 +24,6 @@ module.exports.bookingSchema = joi.object({
     booking: joi.object({
         checkIn: joi.date().required(),
         checkOut: joi.date().required().greater(joi.ref('checkIn')),
-        guests: joi.number().required().min(1),
+        guests: joi.number().integer().required().min(1).max(10),
     }).required()
 });

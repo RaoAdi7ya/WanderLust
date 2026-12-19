@@ -29,7 +29,7 @@ module.exports.createBooking = async (req, res) => {
   }
 
   // Prevent hosts from booking their own listing
-  if (listing.owner.equals(req.user._id)) {
+  if (listing.owner?.equals(req.user._id)) {
     req.flash("error", "You cannot book your own property!");
     return res.redirect(`/listings/${id}`);
   }

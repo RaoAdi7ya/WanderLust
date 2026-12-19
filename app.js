@@ -2,6 +2,10 @@ if(process.env.NODE_ENV !== "production") {
   require("dotenv").config();
 }
 
+if (process.env.RENDER === "true") {
+  require("dotenv").config({ path: "/etc/secrets/wandy.env", quiet: true });
+}
+
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
