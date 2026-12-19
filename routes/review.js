@@ -4,7 +4,7 @@ const wrapAsync = require("../utils/wrapAsync");
 const ExpressError = require("../utils/ExpressError");
 const Review = require("../models/review");
 const Listing = require("../models/listing");
-const { validateReview, isLoggedIn, isReviewOwner } = require("../middleware");
+const { validateReview, isLoggedIn, isReviewOwner } = require("../guards");
 
 
 const reviewController = require("../controllers/reviews");

@@ -1,6 +1,6 @@
 const Listing = require("../models/listing");
 const wrapAsync = require("../utils/wrapAsync");
-const { isLoggedIn, isOwner, validateListing} = require("../middleware");
+const { isLoggedIn, isOwner, validateListing} = require("../guards");
 const forwardGeocode = require("../utils/forwardGeoCode");
 
 //index route

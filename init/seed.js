@@ -139,7 +139,7 @@ async function seed() {
   console.log(`   👥 Users    : ${createdUsers.length}`);
   console.log(`   ⭐ Reviews  : ${totalReviews}`);
   console.log(`   📅 Bookings : ${totalBookings}`);
-  console.log(`\n🔐 Sample login credentials:`);
+
 
 
   process.exit(0);

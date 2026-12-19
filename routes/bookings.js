@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router({ mergeParams: true });
 const wrapAsync = require("../utils/wrapAsync");
-const { isLoggedIn, validateBooking, isBookingOwnerOrHost } = require("../middleware");
+const { isLoggedIn, validateBooking, isBookingOwnerOrHost } = require("../guards");
 const bookingController = require("../controllers/bookings");
 
 // GET bookings - Render dashboard of user's bookings (Trips & Reservations)
