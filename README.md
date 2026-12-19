@@ -1,5 +1,7 @@
 # WanderLust
 
+[Explore sample stays](https://wanderlust-delta-three.vercel.app)  ·  [![Verify](https://github.com/RaoAdi7ya/WanderLust/actions/workflows/node.js.yml/badge.svg)](https://github.com/RaoAdi7ya/WanderLust/actions)
+
 **Explore stays by destination, plan a trip and manage reservations.** An Express application with server-rendered EJS pages, MongoDB and a responsive listing gallery.
 
 [Local setup](#local-setup) · [Runtime modes](#runtime-modes) · [Checks](#checks)
