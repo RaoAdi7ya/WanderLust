@@ -10,6 +10,7 @@ const sampleListings = [
     price: 1500,
     location: "Malibu",
     country: "United States",
+    category: "Beachfront",
   },
   {
     title: "Modern Loft in Downtown",
@@ -22,6 +23,7 @@ const sampleListings = [
     price: 1200,
     location: "New York City",
     country: "United States",
+    category: "Cities",
   },
   {
     title: "Mountain Retreat",
@@ -34,6 +36,7 @@ const sampleListings = [
     price: 1000,
     location: "Aspen",
     country: "United States",
+    category: "Mountains",
   },
   {
     title: "Historic Villa in Tuscany",
@@ -46,6 +49,7 @@ const sampleListings = [
     price: 2500,
     location: "Florence",
     country: "Italy",
+    category: "Trending",
   },
   {
     title: "Secluded Treehouse Getaway",
@@ -58,6 +62,7 @@ const sampleListings = [
     price: 800,
     location: "Portland",
     country: "United States",
+    category: "Unique Stays",
   },
   {
     title: "Beachfront Paradise",
@@ -70,6 +75,7 @@ const sampleListings = [
     price: 2000,
     location: "Cancun",
     country: "Mexico",
+    category: "Beachfront",
   },
   {
     title: "Rustic Cabin by the Lake",
@@ -82,6 +88,7 @@ const sampleListings = [
     price: 900,
     location: "Lake Tahoe",
     country: "United States",
+    category: "Nature",
   },
   {
     title: "Luxury Penthouse with City Views",
@@ -94,6 +101,7 @@ const sampleListings = [
     price: 3500,
     location: "Los Angeles",
     country: "United States",
+    category: "Cities",
   },
   {
     title: "Ski-In/Ski-Out Chalet",
@@ -106,6 +114,7 @@ const sampleListings = [
     price: 3000,
     location: "Verbier",
     country: "Switzerland",
+    category: "Mountains",
   },
   {
     title: "Safari Lodge in the Serengeti",
@@ -118,6 +127,7 @@ const sampleListings = [
     price: 4000,
     location: "Serengeti National Park",
     country: "Tanzania",
+    category: "Nature",
   },
   {
     title: "Historic Canal House",
@@ -130,6 +140,7 @@ const sampleListings = [
     price: 1800,
     location: "Amsterdam",
     country: "Netherlands",
+    category: "Cities",
   },
   {
     title: "Private Island Retreat",
@@ -142,6 +153,7 @@ const sampleListings = [
     price: 10000,
     location: "Fiji",
     country: "Fiji",
+    category: "Trending",
   },
   {
     title: "Charming Cottage in the Cotswolds",
@@ -154,6 +166,7 @@ const sampleListings = [
     price: 1200,
     location: "Cotswolds",
     country: "United Kingdom",
+    category: "Rooms",
   },
   {
     title: "Historic Brownstone in Boston",
@@ -166,6 +179,7 @@ const sampleListings = [
     price: 2200,
     location: "Boston",
     country: "United States",
+    category: "Cities",
   },
   {
     title: "Beachfront Bungalow in Bali",
@@ -178,6 +192,7 @@ const sampleListings = [
     price: 1800,
     location: "Bali",
     country: "Indonesia",
+    category: "Pools",
   },
   {
     title: "Mountain View Cabin in Banff",
@@ -190,6 +205,7 @@ const sampleListings = [
     price: 1500,
     location: "Banff",
     country: "Canada",
+    category: "Mountains",
   },
   {
     title: "Art Deco Apartment in Miami",
@@ -202,6 +218,7 @@ const sampleListings = [
     price: 1600,
     location: "Miami",
     country: "United States",
+    category: "Trending",
   },
   {
     title: "Tropical Villa in Phuket",
@@ -214,6 +231,7 @@ const sampleListings = [
     price: 3000,
     location: "Phuket",
     country: "Thailand",
+    category: "Pools",
   },
   {
     title: "Historic Castle in Scotland",
@@ -226,6 +244,7 @@ const sampleListings = [
     price: 4000,
     location: "Scottish Highlands",
     country: "United Kingdom",
+    category: "Unique Stays",
   },
   {
     title: "Desert Oasis in Dubai",
@@ -238,6 +257,7 @@ const sampleListings = [
     price: 5000,
     location: "Dubai",
     country: "United Arab Emirates",
+    category: "Pools",
   },
   {
     title: "Rustic Log Cabin in Montana",
@@ -250,6 +270,7 @@ const sampleListings = [
     price: 1100,
     location: "Montana",
     country: "United States",
+    category: "Camping",
   },
   {
     title: "Beachfront Villa in Greece",
@@ -262,6 +283,7 @@ const sampleListings = [
     price: 2500,
     location: "Mykonos",
     country: "Greece",
+    category: "Beachfront",
   },
   {
     title: "Eco-Friendly Treehouse Retreat",
@@ -274,6 +296,7 @@ const sampleListings = [
     price: 750,
     location: "Costa Rica",
     country: "Costa Rica",
+    category: "Nature",
   },
   {
     title: "Historic Cottage in Charleston",
@@ -286,6 +309,7 @@ const sampleListings = [
     price: 1600,
     location: "Charleston",
     country: "United States",
+    category: "Rooms",
   },
   {
     title: "Modern Apartment in Tokyo",
@@ -298,6 +322,7 @@ const sampleListings = [
     price: 2000,
     location: "Tokyo",
     country: "Japan",
+    category: "Cities",
   },
   {
     title: "Lakefront Cabin in New Hampshire",
@@ -310,6 +335,7 @@ const sampleListings = [
     price: 1200,
     location: "New Hampshire",
     country: "United States",
+    category: "Camping",
   },
   {
     title: "Luxury Villa in the Maldives",
@@ -322,6 +348,7 @@ const sampleListings = [
     price: 6000,
     location: "Maldives",
     country: "Maldives",
+    category: "Trending",
   },
   {
     title: "Ski Chalet in Aspen",
@@ -334,6 +361,7 @@ const sampleListings = [
     price: 4000,
     location: "Aspen",
     country: "United States",
+    category: "Mountains",
   },
   {
     title: "Secluded Beach House in Costa Rica",
@@ -346,6 +374,268 @@ const sampleListings = [
     price: 1800,
     location: "Costa Rica",
     country: "Costa Rica",
+    category: "Beachfront",
+  },
+  // ── NEW LISTINGS ─────────────────────────────────────────────────────────
+  {
+    title: "Houseboat on Dal Lake",
+    description:
+      "Drift into serenity on a traditional Kashmiri houseboat on the iconic Dal Lake. Wake up to misty mountains and colorful shikaras gliding past your window.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 1100,
+    location: "Srinagar",
+    country: "India",
+    category: "Unique Stays",
+  },
+  {
+    title: "Royal Heritage Haveli in Rajasthan",
+    description:
+      "Step into royalty inside a stunning 17th-century haveli in the Pink City. Ornate frescoes, inner courtyards, and authentic Rajasthani cuisine await you.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1599661046289-e31897846e47?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 2200,
+    location: "Jaipur",
+    country: "India",
+    category: "Trending",
+  },
+  {
+    title: "Overwater Bungalow in the Backwaters",
+    description:
+      "Glide through the lush green canals of Kerala in your own private overwater cottage. Ayurvedic spa, fresh seafood, and coconut groves included.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 1400,
+    location: "Alleppey",
+    country: "India",
+    category: "Pools",
+  },
+  {
+    title: "Glass Igloo under the Northern Lights",
+    description:
+      "Sleep beneath a dazzling aurora display in a heated glass igloo. Wake up to a snow-white landscape and enjoy reindeer safaris in Finnish Lapland.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 4500,
+    location: "Rovaniemi",
+    country: "Finland",
+    category: "Unique Stays",
+  },
+  {
+    title: "Cliffside Cave House in Cappadocia",
+    description:
+      "Stay in a hand-carved cave suite etched into volcanic rock with panoramic views of fairy chimneys. Hot-air balloon rides drift past at sunrise.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1601758124277-3d4b8b3c8c5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 1900,
+    location: "Göreme",
+    country: "Turkey",
+    category: "Unique Stays",
+  },
+  {
+    title: "Vineyard Chateau in Bordeaux",
+    description:
+      "Wake up surrounded by endless rows of Merlot and Cabernet vines in this elegant chateau. Private wine tastings, cellar tours, and gourmet dinners are just the start.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1504279807002-09854ccc9b6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 3200,
+    location: "Bordeaux",
+    country: "France",
+    category: "Rooms",
+  },
+  {
+    title: "Machu Picchu Mountaintop Lodge",
+    description:
+      "Perched above the clouds, this Andean lodge gives you first access to the iconic citadel before the crowds arrive. Alpacas graze freely outside your door.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1526392060635-9d6019884377?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 3800,
+    location: "Aguas Calientes",
+    country: "Peru",
+    category: "Mountains",
+  },
+  {
+    title: "Riad Hideaway in Marrakech Medina",
+    description:
+      "Retreat behind ornate wooden doors into a stunning Moroccan riad with a mosaic fountain courtyard, rooftop terrace, and aromatic hammam spa.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 1700,
+    location: "Marrakech",
+    country: "Morocco",
+    category: "Trending",
+  },
+  {
+    title: "Viking-Style Cabin in Iceland",
+    description:
+      "This geothermal-heated timber cabin sits beside a bubbling hot spring with views of glaciers and black-sand beaches. Midnight sun or aurora — Iceland delivers both.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1476610182048-b716b8518aae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 2700,
+    location: "Vik",
+    country: "Iceland",
+    category: "Nature",
+  },
+  {
+    title: "Jungle Treehouse in Chiang Mai",
+    description:
+      "Sleep high in the Thai forest canopy with elephant sanctuary visits on your doorstep. Sunrise yoga, organic breakfasts, and a stunning infinity pool complete the dream.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1508193638397-1c4234db14d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 950,
+    location: "Chiang Mai",
+    country: "Thailand",
+    category: "Nature",
+  },
+  {
+    title: "Patagonia Estancia at the End of the World",
+    description:
+      "A working cattle estancia at the tip of Patagonia. Horse treks to glaciers, condor spotting, and gaucho barbecues under the most dazzling starry skies on Earth.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 2900,
+    location: "Torres del Paine",
+    country: "Chile",
+    category: "Camping",
+  },
+  {
+    title: "Heritage Bungalow on the Nilgiris",
+    description:
+      "A colonial-era planter's bungalow set amid fragrant tea estates in the Blue Mountains. Misty mornings, guided tea-factory tours, and fresh-brewed chai on the veranda.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1566241440091-ec10de8db2e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 1300,
+    location: "Ooty",
+    country: "India",
+    category: "Rooms",
+  },
+  {
+    title: "Floating Villa on Ha Long Bay",
+    description:
+      "Anchor your private floating villa among thousands of limestone karsts rising from emerald waters. Kayak through sea caves and dine on freshly caught seafood.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 2100,
+    location: "Ha Long Bay",
+    country: "Vietnam",
+    category: "Unique Stays",
+  },
+  {
+    title: "Whitewashed Santorini Suites",
+    description:
+      "Iconic blue-domed suites carved into the Caldera cliffs with private plunge pools and sunset views that redefine breathtaking. Complimentary wine and cheese nightly.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 3500,
+    location: "Santorini",
+    country: "Greece",
+    category: "Trending",
+  },
+  {
+    title: "Luxury Tented Camp in Masai Mara",
+    description:
+      "Camp in lavish canvas suites in the heart of the Great Rift Valley. Lions, leopards, and elephants roam just beyond your lantern-lit dinner table.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 5500,
+    location: "Masai Mara",
+    country: "Kenya",
+    category: "Camping",
+  },
+  {
+    title: "Quinta Farmhouse in Douro Valley",
+    description:
+      "A centuries-old Portuguese farmhouse terraced into the steep Douro valley. Port wine tastings at sunset, boat trips on the river, and starlit dinners on the patio.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 2400,
+    location: "Porto",
+    country: "Portugal",
+    category: "Rooms",
+  },
+  {
+    title: "Remote Hobbit-Style Earth House",
+    description:
+      "Tucked into a New Zealand hillside, this grass-roofed earth house blends seamlessly with nature. Sheep graze on the roof while you soak in the outdoor hot tub.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1504615755583-2916b52192a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 1650,
+    location: "Queenstown",
+    country: "New Zealand",
+    category: "Unique Stays",
+  },
+  {
+    title: "Buenos Aires Tango Loft",
+    description:
+      "A dramatic, art-filled loft in the vibrant Palermo neighbourhood — the heartbeat of Buenos Aires. Nightly tango shows, rooftop asado grills, and a cellar stocked with Malbec.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 1350,
+    location: "Buenos Aires",
+    country: "Argentina",
+    category: "Cities",
+  },
+  {
+    title: "Andaman Bamboo Beach Hut",
+    description:
+      "A sustainably built bamboo hut perched above turquoise Andaman waters with direct snorkelling access to pristine coral reefs. Off-grid bliss with solar power and rainwater.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1587653263995-422546a7a569?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 870,
+    location: "Port Blair",
+    country: "India",
+    category: "Beachfront",
+  },
+  {
+    title: "Scottish Isle Lighthouse Keeper's Cottage",
+    description:
+      "You'll have a working 19th-century lighthouse and its rugged sea-cliff island all to yourself. Seabirds wheel overhead while Atlantic waves crash dramatically below.",
+    image: {
+      filename: "listingimage",
+      url: "https://images.unsplash.com/photo-1566438480900-0609be27a4be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    },
+    price: 2600,
+    location: "Isle of Skye",
+    country: "United Kingdom",
+    category: "Unique Stays",
   },
 ];
 

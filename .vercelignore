@@ -1,0 +1,4 @@
+node_modules
+.env*
+init/seed.js
+init/index.js

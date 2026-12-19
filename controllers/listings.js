@@ -6,20 +6,24 @@ const forwardGeocode = require("../utils/forwardGeoCode");
 //index route
 
 module.exports.index = async (req, res) => {
-  const { location } = req.query;
-  let allListings;
+  const location = String(req.query.location || "").slice(0, 100).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const category = String(req.query.category || "");
+  let query = {};
+
   if (location && location.trim() !== "") {
-    allListings = await Listing.find({
-      $or: [
-        { location: { $regex: location, $options: "i" } },
-        { country: { $regex: location, $options: "i" } },
-        { title: { $regex: location, $options: "i" } },
-      ],
-    });
-  } else {
-    allListings = await Listing.find({});
+    query.$or = [
+      { location: { $regex: location, $options: "i" } },
+      { country:  { $regex: location, $options: "i" } },
+      { title:    { $regex: location, $options: "i" } },
+    ];
   }
-  res.render("listings/index.ejs", { allListings });
+
+  if (category && category.trim() !== "") {
+    query.category = category;
+  }
+
+  const allListings = await Listing.find(query);
+  res.render("listings/index.ejs", { allListings, activeCategory: category || "" });
 };
 //new route
 

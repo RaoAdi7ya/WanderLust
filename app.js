@@ -19,31 +19,35 @@ const User = require("./models/user");
 const listings = require("./routes/listings");
 const reviews = require("./routes/review");
 const users = require("./routes/user");
+const bookings = require("./routes/bookings");
 
-console.log("DB URL:", process.env.ATLASDB_URL);
-const dbUrl = process.env.ATLASDB_URL || "mongodb://localhost:27017/wonderlust";
-
-main()
-  .then(() => {
-    console.log("Database connection established");
-  })
-  .catch((err) => {
-    console.error("Database connection error:", err);
-  });
-
-async function main() {
-  await mongoose.connect(dbUrl);
-  console.log("Connected to MongoDB");
-}
-
+const demo = !process.env.ATLASDB_URL && process.env.NODE_ENV === "production";
+const dbUrl = process.env.ATLASDB_URL || "mongodb://127.0.0.1:27017/wanderlust";
+app.locals.demo = demo;
+app.locals.success = [];
+app.locals.error = [];
+app.locals.currentUser = null;
+app.locals.mapTilerKey = "";
+app.set("trust proxy", 1);
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
 
 
+app.get("/", (req, res) => res.redirect("/listings"));
+if (demo) {
+  app.use(require("./routes/demo"));
+} else {
+const connection = mongoose.connect(dbUrl, {maxPoolSize: 5, serverSelectionTimeoutMS: 8000});
+connection.catch(() => console.error("Database connection failed"));
+app.use(async (req, res, next) => {
+  try { await connection; next(); }
+  catch { res.status(503).send("Database unavailable. Please try later."); }
+});
 const store = MongoStore.create({
   mongoUrl: dbUrl,
   crypto: {
@@ -53,16 +57,17 @@ const store = MongoStore.create({
 });
 
 store.on("error", (err) => {
-  console.log("Session store error", err);
+  console.error("Session store error");
 });
 
 const sessionConfig = {
   store,
   secret: process.env.SECRET,
   resave: false,
-  saveUninitialized: true,
+  saveUninitialized: false,
   cookie: {
-    expires: Date.now() + 7 * 24 * 60 * 60 * 1000, // 7 days
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     httpOnly: true,
   },
@@ -87,17 +92,21 @@ app.use((req, res, next) => {
   res.locals.mapTilerKey = process.env.MAPTILER_KEY; 
   next();
 });
-app.get("/", (req, res) => {
-  res.redirect("/listings");
-});
 
 
 
 
+
+
+const aiRoutes = require("./routes/ai");
 
 app.use("/listings", listings);
 app.use("/listings/:id/reviews", reviews);
+app.use("/listings/:id/bookings", bookings);
+app.use("/bookings", bookings);
+app.use("/api/ai", aiRoutes);
 app.use("/", users);
+}
 
 app.use((req, res, next) => {
   next(new ExpressError("Page Not Found", 404));
@@ -105,10 +114,9 @@ app.use((req, res, next) => {
 
 app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something went wrong!" } = err;
-  console.error(err.stack);
-  res.status(statusCode).render("error.ejs", { err });
+  if (statusCode >= 500) message = "This request could not be completed.";
+  res.status(statusCode).render("error.ejs", { err: {statusCode, message} });
 });
 
-app.listen(8080, () => {
-  console.log("Server is running on port 8080");
-});
+if (require.main === module) app.listen(process.env.PORT || 8080);
+module.exports = app;

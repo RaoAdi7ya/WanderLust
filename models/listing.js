@@ -27,6 +27,11 @@ const listingSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  category: {
+    type: String,
+    enum: ["Trending", "Rooms", "Cities", "Mountains", "Beachfront", "Pools", "Nature", "Camping", "Unique Stays"],
+    default: "Trending",
+  },
   latitude: {
     type: Number,
     default: 28.5355, // Default Delhi

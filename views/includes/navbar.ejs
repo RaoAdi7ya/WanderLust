@@ -3,48 +3,75 @@
 
 
 
-<nav class="navbar navbar-expand-md bg-body-light  border-bottom  sticky-top">
+<nav class="navbar navbar-expand-md border-bottom sticky-top">
   <div class="container-fluid">
-<a class="navbar-brand d-flex align-items-center gap-2" href="/listings">
-  <i class="fa-regular fa-compass"></i>
-  <span style="color: #fe424d; font-weight: 700; font-size: 1.3rem;">WanderLust</span>
-</a>
+
+    <a class="navbar-brand d-flex align-items-center gap-2" href="/listings">
+      <i class="fa-regular fa-compass"></i>
+      <span style="color: #fe424d; font-weight: 700; font-size: 1.3rem;">WanderLust</span>
+    </a>
+
     <button
       class="navbar-toggler"
       type="button"
       data-bs-toggle="collapse"
       data-bs-target="#navbarNavAltMarkup"
-     
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
     >
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
-        <a class="nav-link" href="/listings">Explore</a>
-      </div>
-      <div class="navbar-nav d-flex ms-auto">
-        <form class="d-flex" role="search" action="/listings" method="GET">
-          <input
-            class="form-control me-2 search-input"
-            type="search"
-            placeholder="Search Destinations"
-            aria-label="Search"
-            name="location"
-          />
-          <button class="btn search-btn" type="submit"><i class="fas fa-search"></i>Search</button>
-          </form> 
 
-      </div>
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="/listings/new">Airbnb your home</a>
+      <!-- Left: Explore link -->
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="/listings">Explore</a>
+        </li>
+      </ul>
 
-        <% if (!currentUser) { %>
-        <a class="nav-link" href="/signup"><b>Sign Up</b></a>
-        <a class="nav-link" href="/login"><b>Login</b></a>
+      <!-- Centre: Search bar -->
+      <form class="d-flex my-2 my-md-0 me-md-3" role="search" action="/listings" method="GET">
+        <input
+          class="form-control me-2 search-input"
+          type="search"
+          placeholder="Search Destinations"
+          aria-label="Search"
+          name="location"
+        />
+        <button class="btn search-btn" type="submit">
+          <i class="fas fa-search"></i>Search
+        </button>
+      </form>
+
+      <!-- Right: Auth + host links -->
+      <ul class="navbar-nav align-items-center gap-2">
+        <li class="nav-item">
+          <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark/light mode">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </li>
+        <li class="nav-item">
+<% if (!demo) { %>          <a class="nav-link" href="/listings/new">List your home</a><% } %>
+        </li>
+        <% if (demo) { } else if (!currentUser) { %>
+        <li class="nav-item">
+          <a class="nav-link" href="/signup"><b>Sign Up</b></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/login"><b>Login</b></a>
+        </li>
         <% } else { %>
-        <a class="nav-link" href="/logout">Logout</a>
+        <li class="nav-item">
+          <a class="nav-link" href="/bookings">My Bookings</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/logout">Logout</a>
+        </li>
         <% } %>
-      </div>
+      </ul>
 
     </div>
   </div>

@@ -3,7 +3,7 @@ const mapContainer = document.getElementById("map");
 // Get data from window object
 const mapToken = window.mapToken;
 const listing = window.listingData;
-console.log(mapToken);
+
 
 if (mapContainer && typeof maplibregl !== "undefined" && mapToken && listing) {
   const map = new maplibregl.Map({
@@ -16,10 +16,7 @@ if (mapContainer && typeof maplibregl !== "undefined" && mapToken && listing) {
   new maplibregl.Marker({ color: "#FF5A5F" })
     .setLngLat([listing.longitude, listing.latitude]) // Default to Delhi if geocoding fail
     .setPopup(
-      new maplibregl.Popup().setHTML(`
-          <h5>${listing.title}</h5>
-          <p>${listing.location}</p>
-        `),
+      new maplibregl.Popup().setText(listing.title + " - " + listing.location),
     )
     .addTo(map);
 } else {

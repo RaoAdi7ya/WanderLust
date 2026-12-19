@@ -4,9 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
+    <!-- Theme Manager Script (inline to prevent FOUC / layout flashing) -->
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+
     <title>WanderLust</title>
 <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/201/201623.png" type="image/png" />
-    <link rel="stylesheet" href="/css/style.css" />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -27,10 +38,14 @@
       rel="stylesheet"
     />
     <link href="/css/rating.css" rel="stylesheet" />  
+    <link rel="stylesheet" href="/css/style.css" />
     <!-- MapTiler CSS & JS -->
 
   </head>
   <body>
+    <% if (demo) { %>
+      <div class="text-center py-2 bg-dark text-white small">Sample stays &middot; Browse only &middot; Accounts and bookings are offline</div>
+    <% } %>
     <%- include("../includes/navbar.ejs") %>
     <div class="container">
       <%- include("../includes/flash.ejs") %>
@@ -38,6 +53,365 @@
     </div>
 
     <%- include("../includes/footer.ejs") %>
+
+    <!-- ── AI Travel Planner Widget ──────────────────────────────────────── -->
+    <div id="ai-chat-widget" <%= demo ? "hidden" : "" %>>
+      <!-- Floating Bubble -->
+      <button id="ai-chat-bubble" title="Ask Wandy - AI Travel Planner">
+        <i class="fa-solid fa-robot"></i>
+        <span class="pulse-ring"></span>
+      </button>
+
+      <!-- Chat Window -->
+      <div id="ai-chat-window" class="d-none shadow-lg">
+        <div id="ai-chat-header">
+          <div class="d-flex align-items-center gap-2">
+            <div class="avatar-icon"><i class="fa-solid fa-compass"></i></div>
+            <div>
+              <h6 class="mb-0 fw-bold text-white">Wandy</h6>
+              <span class="status-indicator">Online</span>
+            </div>
+          </div>
+          <button id="ai-chat-close" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+        
+        <div id="ai-chat-body">
+          <div class="chat-message model-message">
+            Hi! I'm <strong>Wandy</strong>, your AI Travel Planner. Ask me to recommend listings, calculate budgets, or plan itineraries for your next stay! 🗺️✨
+          </div>
+        </div>
+
+        <div id="ai-chat-footer">
+          <form id="ai-chat-form" class="d-flex gap-2">
+            <input type="text" id="ai-chat-input" placeholder="Ask about places, prices, itineraries..." autocomplete="off" required>
+            <button type="submit" id="ai-chat-send" class="btn"><i class="fa-solid fa-paper-plane text-white"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Chat Styling -->
+    <style>
+      #ai-chat-widget {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        z-index: 2000;
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      #ai-chat-bubble {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: #fe424d;
+        color: white;
+        border: none;
+        box-shadow: 0 4px 16px rgba(254, 66, 77, 0.4);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+        position: relative;
+      }
+      #ai-chat-bubble:hover {
+        transform: scale(1.08);
+        background-color: #e03040;
+      }
+      .pulse-ring {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px solid #fe424d;
+        animation: pulse 2s infinite;
+        opacity: 0;
+      }
+      @keyframes pulse {
+        0% { transform: scale(1); opacity: 0.8; }
+        100% { transform: scale(1.5); opacity: 0; }
+      }
+      #ai-chat-window {
+        position: absolute;
+        bottom: 80px;
+        right: 0;
+        width: 360px;
+        height: 500px;
+        background: var(--form-card-bg);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--border-color);
+        animation: slideUp 0.3s ease-out;
+      }
+      @keyframes slideUp {
+        from { transform: translateY(20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      #ai-chat-header {
+        background-color: #fe424d;
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .avatar-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: white;
+        color: #fe424d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+      }
+      .status-indicator {
+        font-size: 0.72rem;
+        color: rgba(255,255,255,0.8);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .status-indicator::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background-color: #2ecc71;
+        border-radius: 50%;
+      }
+      #ai-chat-body {
+        flex: 1;
+        padding: 16px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background-color: var(--bg-color);
+      }
+      .chat-message {
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 0.88rem;
+        max-width: 85%;
+        line-height: 1.4;
+      }
+      .user-message {
+        background-color: #fe424d;
+        color: white;
+        align-self: flex-end;
+        border-bottom-right-radius: 2px;
+      }
+      .model-message {
+        background-color: var(--secondary-bg);
+        color: var(--text-color);
+        align-self: flex-start;
+        border-bottom-left-radius: 2px;
+      }
+      .model-message p { margin-bottom: 0.5rem; }
+      .model-message p:last-child { margin-bottom: 0; }
+      #ai-chat-footer {
+        padding: 12px;
+        border-top: 1px solid var(--border-color);
+        background: var(--form-card-bg);
+      }
+      #ai-chat-input {
+        flex: 1;
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        padding: 8px 16px;
+        font-size: 0.88rem;
+        outline: none;
+        background: var(--bg-color);
+        color: var(--text-color);
+      }
+      #ai-chat-input:focus { border-color: #fe424d; }
+      #ai-chat-send {
+        background-color: #fe424d;
+        border: none;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s;
+        padding: 0;
+      }
+      #ai-chat-send:hover { background-color: #e03040; }
+      
+      /* Typing Indicator */
+      .typing-indicator {
+        display: flex;
+        gap: 4px;
+        padding: 12px 16px;
+        background-color: #f1f2f6;
+        border-radius: 12px;
+        align-self: flex-start;
+      }
+      .typing-dot {
+        width: 6px;
+        height: 6px;
+        background-color: #888;
+        border-radius: 50%;
+        animation: typing 1.4s infinite;
+      }
+      .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+      .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+      @keyframes typing {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+
+      /* Mobile responsiveness for chat widget */
+      @media(max-width: 480px) {
+        #ai-chat-widget { bottom: 15px; right: 15px; }
+        #ai-chat-window {
+          width: calc(100vw - 30px);
+          height: calc(100vh - 120px);
+          bottom: 70px;
+        }
+      }
+    </style>
+
+    <!-- AI Chat Logic -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const bubble = document.getElementById("ai-chat-bubble");
+        const windowEl = document.getElementById("ai-chat-window");
+        const closeBtn = document.getElementById("ai-chat-close");
+        const chatForm = document.getElementById("ai-chat-form");
+        const chatInput = document.getElementById("ai-chat-input");
+        const chatBody = document.getElementById("ai-chat-body");
+
+        let chatHistory = [];
+
+        // Toggle chat window
+        bubble.addEventListener("click", () => {
+          windowEl.classList.toggle("d-none");
+          if (!windowEl.classList.contains("d-none")) {
+            chatInput.focus();
+            chatBody.scrollTop = chatBody.scrollHeight;
+          }
+        });
+
+        closeBtn.addEventListener("click", () => {
+          windowEl.classList.add("d-none");
+        });
+
+        // Simple Markdown formatter to bold text and parse list items
+        function formatMarkdown(text) {
+          return String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.*?)\*/g, '<em>$1</em>')
+            .split('\n')
+            .map(line => {
+              if (line.trim().startsWith('-') || line.trim().startsWith('*')) {
+                return `<li>${line.trim().substring(1).trim()}</li>`;
+              }
+              if (line.match(/^\d+\./)) {
+                return `<li>${line.trim().substring(line.indexOf('.')+1).trim()}</li>`;
+              }
+              return line.trim() ? `<p>${line}</p>` : '';
+            })
+            .join('');
+        }
+
+        // Send Message
+        chatForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const userText = chatInput.value.trim();
+          if (!userText) return;
+
+          // Add user message to UI
+          const userMsgDiv = document.createElement("div");
+          userMsgDiv.className = "chat-message user-message";
+          userMsgDiv.textContent = userText;
+          chatBody.appendChild(userMsgDiv);
+          chatInput.value = "";
+          chatBody.scrollTop = chatBody.scrollHeight;
+
+          // Add typing indicator
+          const typingDiv = document.createElement("div");
+          typingDiv.className = "typing-indicator";
+          typingDiv.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+          chatBody.appendChild(typingDiv);
+          chatBody.scrollTop = chatBody.scrollHeight;
+
+          try {
+            const res = await fetch("/api/ai/chat", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                message: userText,
+                chatHistory: chatHistory
+              })
+            });
+
+            const data = await res.json();
+            
+            // Remove typing indicator
+            chatBody.removeChild(typingDiv);
+
+            const modelMsgDiv = document.createElement("div");
+            modelMsgDiv.className = "chat-message model-message";
+
+            if (res.ok) {
+              modelMsgDiv.innerHTML = formatMarkdown(data.reply);
+              // Save to local history
+              chatHistory.push({ role: "user", text: userText });
+              chatHistory.push({ role: "model", text: data.reply });
+            } else {
+              modelMsgDiv.textContent = "Unable to load a reply.";
+            }
+
+            chatBody.appendChild(modelMsgDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+          } catch (err) {
+            chatBody.removeChild(typingDiv);
+            const errDiv = document.createElement("div");
+            errDiv.className = "chat-message model-message";
+            errDiv.innerHTML = `<span style="color:#d63031;">⚠️ Failed to connect to AI server. Check your connection.</span>`;
+            chatBody.appendChild(errDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+          }
+        });
+
+        // Theme Toggle Click Handler
+        const themeToggle = document.getElementById("theme-toggle");
+        if (themeToggle) {
+          const themeIcon = themeToggle.querySelector("i");
+          
+          // Helper to set correct icon
+          const updateToggleIcon = (theme) => {
+            if (theme === "dark") {
+              themeIcon.className = "fa-solid fa-sun";
+            } else {
+              themeIcon.className = "fa-solid fa-moon";
+            }
+          };
+
+          // Init icon on load
+          const currentTheme = document.documentElement.getAttribute("data-theme");
+          updateToggleIcon(currentTheme);
+
+          // Click handler
+          themeToggle.addEventListener("click", () => {
+            const currentTheme = document.documentElement.getAttribute("data-theme");
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
+            
+            document.documentElement.setAttribute("data-theme", newTheme);
+            localStorage.setItem("theme", newTheme);
+            updateToggleIcon(newTheme);
+          });
+        }
+      });
+    </script>
+
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"

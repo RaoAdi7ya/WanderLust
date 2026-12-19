@@ -1,0 +1,169 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="container mt-4 mb-5">
+  <div class="row">
+    <div class="col-12">
+      <h2 class="fw-bold mb-4">
+        <i class="fa-solid fa-plane-departure me-2" style="color:#fe424d;"></i>
+        Booking Dashboard
+      </h2>
+      
+      <!-- Nav Tabs -->
+      <ul class="nav nav-tabs border-bottom mb-4" id="bookingTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active fw-bold text-secondary" id="trips-tab" data-bs-toggle="tab" data-bs-target="#trips" type="button" role="tab" aria-controls="trips" aria-selected="true">
+            <i class="fa-solid fa-suitcase-rolling me-1"></i> My Trips (<%= myTrips.length %>)
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-bold text-secondary" id="reservations-tab" data-bs-toggle="tab" data-bs-target="#reservations" type="button" role="tab" aria-controls="reservations" aria-selected="false">
+            <i class="fa-solid fa-house-chimney-user me-1"></i> My Reservations (<%= myReservations.length %>)
+          </button>
+        </li>
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content" id="bookingTabsContent">
+        
+        <!-- Trips Tab -->
+        <div class="tab-pane fade show active" id="trips" role="tabpanel" aria-labelledby="trips-tab">
+          <% if (myTrips.length === 0) { %>
+            <div class="text-center py-5 text-muted border rounded-4" style="background-color: var(--secondary-bg);">
+              <i class="fa-regular fa-calendar-times fa-3x mb-3 text-secondary"></i>
+              <h5>No upcoming trips booked yet</h5>
+              <p class="small mb-3">Explore amazing places and book your next stay.</p>
+              <a href="/listings" class="btn btn-outline-danger px-4 rounded-3 fw-semibold">Start Exploring</a>
+            </div>
+          <% } else { %>
+            <div class="row g-4">
+              <% for(let booking of myTrips) { %>
+                <% if (booking.listing) { %>
+                  <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 rounded-4 shadow-sm overflow-hidden" style="background-color: #fcfcfc; border: 1px solid #f0f0f0 !important;">
+                      <img src="<%= booking.listing.image.url %>" class="card-img-top" style="height: 180px; object-fit: cover;" alt="<%= booking.listing.title %>">
+                      <div class="card-body p-3 d-flex flex-column justify-content-between">
+                        <div>
+                          <h6 class="fw-bold text-truncate mb-1"><%= booking.listing.title %></h6>
+                          <p class="text-muted small mb-2"><i class="fa-solid fa-location-dot me-1" style="color: #fe424d;"></i><%= booking.listing.location %>, <%= booking.listing.country %></p>
+                          <hr class="my-2">
+                          <div class="row text-center mb-2">
+                            <div class="col-6 border-end">
+                              <span class="d-block text-muted text-uppercase fw-bold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Check-In</span>
+                              <span class="fw-bold small text-dark"><%= booking.checkIn.toLocaleDateString("en-IN", { day: 'numeric', month: 'short', year: 'numeric' }) %></span>
+                            </div>
+                            <div class="col-6">
+                              <span class="d-block text-muted text-uppercase fw-bold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Check-Out</span>
+                              <span class="fw-bold small text-dark"><%= booking.checkOut.toLocaleDateString("en-IN", { day: 'numeric', month: 'short', year: 'numeric' }) %></span>
+                            </div>
+                          </div>
+                          <hr class="my-2">
+                          <div class="d-flex justify-content-between text-muted small mb-1">
+                            <span>Guests</span>
+                            <span class="fw-semibold text-dark"><%= booking.guests %> <%= booking.guests > 1 ? 'guests' : 'guest' %></span>
+                          </div>
+                          <div class="d-flex justify-content-between text-muted small mb-1">
+                            <span>Total Cost</span>
+                            <span class="fw-bold text-dark">₹<%= booking.totalPrice.toLocaleString("en-IN") %></span>
+                          </div>
+                          <div class="d-flex justify-content-between text-muted small mb-3">
+                            <span>Status</span>
+                            <span class="badge bg-success bg-opacity-10 text-success rounded-pill fw-semibold border border-success border-opacity-25" style="font-size: 0.75rem;"><%= booking.status %></span>
+                          </div>
+                        </div>
+                        
+                        <form action="/bookings/<%= booking._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                          <button type="submit" class="btn btn-outline-danger btn-sm w-100 rounded-3 py-2 fw-semibold">
+                            <i class="fa-solid fa-ban me-1"></i> Cancel Trip
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                <% } %>
+              <% } %>
+            </div>
+          <% } %>
+        </div>
+
+        <!-- Reservations Tab -->
+        <div class="tab-pane fade" id="reservations" role="tabpanel" aria-labelledby="reservations-tab">
+          <% if (myReservations.length === 0) { %>
+            <div class="text-center py-5 text-muted border rounded-4" style="background-color: var(--secondary-bg);">
+              <i class="fa-solid fa-house-laptop fa-3x mb-3 text-secondary"></i>
+              <h5>No reservations received yet</h5>
+              <p class="small">When guests book your homes, their reservations will show up here.</p>
+            </div>
+          <% } else { %>
+            <div class="row g-4">
+              <% for(let booking of myReservations) { %>
+                <% if (booking.listing) { %>
+                  <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 rounded-4 shadow-sm overflow-hidden" style="background-color: #fcfcfc; border: 1px solid #f0f0f0 !important;">
+                      <div class="card-body p-3 d-flex flex-column justify-content-between">
+                        <div>
+                          <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill fw-semibold border border-primary border-opacity-25 mb-2" style="font-size: 0.75rem;">Guest Booking</span>
+                          <h6 class="fw-bold text-truncate mb-1"><%= booking.listing.title %></h6>
+                          <p class="text-muted small mb-2"><i class="fa-solid fa-user me-1" style="color: #6c757d;"></i>Booked by: <b><%= booking.guest.username %></b> (<%= booking.guest.email %>)</p>
+                          <hr class="my-2">
+                          <div class="row text-center mb-2">
+                            <div class="col-6 border-end">
+                              <span class="d-block text-muted text-uppercase fw-bold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Check-In</span>
+                              <span class="fw-bold small text-dark"><%= booking.checkIn.toLocaleDateString("en-IN", { day: 'numeric', month: 'short', year: 'numeric' }) %></span>
+                            </div>
+                            <div class="col-6">
+                              <span class="d-block text-muted text-uppercase fw-bold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Check-Out</span>
+                              <span class="fw-bold small text-dark"><%= booking.checkOut.toLocaleDateString("en-IN", { day: 'numeric', month: 'short', year: 'numeric' }) %></span>
+                            </div>
+                          </div>
+                          <hr class="my-2">
+                          <div class="d-flex justify-content-between text-muted small mb-1">
+                            <span>Guests count</span>
+                            <span class="fw-semibold text-dark"><%= booking.guests %> <%= booking.guests > 1 ? 'guests' : 'guest' %></span>
+                          </div>
+                          <div class="d-flex justify-content-between text-muted small mb-1">
+                            <span>Your Earnings</span>
+                            <span class="fw-bold text-success">₹<%= booking.totalPrice.toLocaleString("en-IN") %></span>
+                          </div>
+                          <div class="d-flex justify-content-between text-muted small mb-3">
+                            <span>Status</span>
+                            <span class="badge bg-success bg-opacity-10 text-success rounded-pill fw-semibold border border-success border-opacity-25" style="font-size: 0.75rem;"><%= booking.status %></span>
+                          </div>
+                        </div>
+                        
+                        <form action="/bookings/<%= booking._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Are you sure you want to cancel this guest reservation?');">
+                          <button type="submit" class="btn btn-outline-danger btn-sm w-100 rounded-3 py-2 fw-semibold">
+                            <i class="fa-solid fa-trash me-1"></i> Cancel Reservation
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                <% } %>
+              <% } %>
+            </div>
+          <% } %>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .nav-tabs .nav-link.active {
+    border-bottom: 3px solid #fe424d !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    color: #fe424d !important;
+  }
+  .nav-tabs .nav-link {
+    border: none !important;
+    padding: 0.75rem 1.2rem;
+  }
+  .nav-tabs .nav-link:hover {
+    color: #fe424d !important;
+    border-bottom: 3px solid #f88c92 !important;
+  }
+</style>
